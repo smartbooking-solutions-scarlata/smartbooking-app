@@ -1,17 +1,12 @@
 package com.smartbooking.app;
 
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
-import android.content.Intent;
 
-import com.smartbooking.app.data.api.ApiClient;
-import com.smartbooking.app.data.model.LogoutRequest;
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.smartbooking.app.utils.SesionHelper;
 import com.smartbooking.app.utils.TokenManager;
 
 public class MainActivity extends AppCompatActivity {
@@ -33,36 +28,10 @@ public class MainActivity extends AppCompatActivity {
             tvBienvenida.setText(getString(R.string.bienvenida) + ", " + nombre);
         }
 
-        btnLogout.setOnClickListener(v -> cerrarSesion());
-    }
-
-    private void cerrarSesion() {
-        String refresh = tokenManager.getRefresh();
-
-        if (refresh == null || refresh.isEmpty()) {
-            irAlLogin();
-            return;
-        }
-
-        ApiClient.getService(this).logout(new LogoutRequest(refresh))
-                .enqueue(new Callback<Void>() {
-                    @Override
-                    public void onResponse(Call<Void> call, Response<Void> response) {
-                        irAlLogin();
-                    }
-
-                    @Override
-                    public void onFailure(Call<Void> call, Throwable t) {
-                        irAlLogin();
-                    }
-                });
-    }
-
-    private void irAlLogin() {
-        tokenManager.borrarSesion();
-        Intent intent = new Intent(this, LoginActivity.class);
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
-        finish();
+        btnLogout.setOnClickListener(v -> SesionHelper.cerrarSesion(this));
     }
 }
+
+
+
+

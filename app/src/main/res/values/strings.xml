@@ -13,4 +13,6 @@
     <string name="login_error_red">No se pudo conectar. Revisá tu conexión</string>
     <string name="bienvenida">Bienvenido</string>
     <string name="cerrar_sesion">Cerrar sesión</string>
+    <string name="perfil_titulo">Mi perfil</string>
+    <string name="ver_perfil">Mi perfil</string>
 </resources>

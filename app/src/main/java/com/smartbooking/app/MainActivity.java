@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.smartbooking.app.utils.SesionHelper;
 import com.smartbooking.app.utils.TokenManager;
+import android.content.Intent;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -29,6 +30,9 @@ public class MainActivity extends AppCompatActivity {
         }
 
         btnLogout.setOnClickListener(v -> SesionHelper.cerrarSesion(this));
+        Button btnPerfil = findViewById(R.id.btnPerfil);
+        btnPerfil.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, PerfilActivity.class)));
     }
 }
 

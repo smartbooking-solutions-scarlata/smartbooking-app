@@ -7,7 +7,7 @@ import com.smartbooking.app.data.model.LogoutRequest;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.POST;
-
+import com.smartbooking.app.data.model.RegistroRequest;
 public interface ApiService {
 
     @POST("api/auth/login/")
@@ -15,4 +15,6 @@ public interface ApiService {
 
     @POST("api/auth/logout/")
     Call<Void> logout(@Body LogoutRequest body);
+    @POST("api/auth/register/")
+    Call<Void> registro(@Body RegistroRequest body);
 }

@@ -41,6 +41,10 @@ public class LoginActivity extends AppCompatActivity {
         btnLogin = findViewById(R.id.btnLogin);
 
         btnLogin.setOnClickListener(v -> intentarLogin());
+
+        Button btnIrRegistro = findViewById(R.id.btnIrRegistro);
+        btnIrRegistro.setOnClickListener(v ->
+                startActivity(new Intent(LoginActivity.this, RegistroActivity.class)));
     }
 
     private void intentarLogin() {

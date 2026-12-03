@@ -15,4 +15,15 @@
     <string name="cerrar_sesion">Cerrar sesión</string>
     <string name="perfil_titulo">Mi perfil</string>
     <string name="ver_perfil">Mi perfil</string>
+    <string name="registro_titulo">Crear cuenta</string>
+    <string name="registro_nombre_hint">Nombre</string>
+    <string name="registro_apellido_hint">Apellido</string>
+    <string name="registro_password_confirm_hint">Repetir contraseña</string>
+    <string name="registro_password_regla">Mínimo 8 caracteres, con letras, números y un carácter especial</string>
+    <string name="registro_boton">Registrarme</string>
+    <string name="registro_error_campo_vacio">Completá este campo</string>
+    <string name="registro_exito">Cuenta creada, iniciá sesión</string>
+    <string name="registro_error_429">Demasiados intentos. Esperá un minuto y probá de nuevo</string>
+    <string name="registro_error_no_coinciden">Las contraseñas no coinciden</string>
+    <string name="login_ir_registro">¿No tenés cuenta? Crear cuenta</string>
 </resources>

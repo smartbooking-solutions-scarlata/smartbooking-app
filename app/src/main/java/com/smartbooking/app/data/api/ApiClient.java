@@ -29,7 +29,9 @@ public class ApiClient {
                 Request original = chain.request();
                 String path = original.url().encodedPath();
 
-                if (path.endsWith("api/auth/login/")) {
+                if (path.endsWith("api/auth/login/")
+                        || path.endsWith("api/auth/register/")
+                        || path.endsWith("api/auth/refresh/")) {
                     return chain.proceed(original);
                 }
 
@@ -47,6 +49,7 @@ public class ApiClient {
             OkHttpClient client = new OkHttpClient.Builder()
                     .addInterceptor(bearer)
                     .addInterceptor(logging)
+                    .authenticator(new TokenAuthenticator(appContext, tokenManager))
                     .build();
 
             retrofit = new Retrofit.Builder()

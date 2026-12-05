@@ -21,6 +21,13 @@ public class TokenManager {
                 .apply();
     }
 
+    public void actualizarTokens(String access, String refresh) {
+        prefs.edit()
+                .putString("access", access)
+                .putString("refresh", refresh)
+                .apply();
+    }
+
     public String getAccess() { return prefs.getString("access", null); }
     public String getRefresh() { return prefs.getString("refresh", null); }
     public String getRol() { return prefs.getString("rol", null); }

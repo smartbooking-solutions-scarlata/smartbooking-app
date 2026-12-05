@@ -3,6 +3,8 @@ package com.smartbooking.app.data.api;
 import com.smartbooking.app.data.model.LoginRequest;
 import com.smartbooking.app.data.model.LoginResponse;
 import com.smartbooking.app.data.model.LogoutRequest;
+import com.smartbooking.app.data.model.RefreshRequest;
+import com.smartbooking.app.data.model.RefreshResponse;
 
 import retrofit2.Call;
 import retrofit2.http.Body;
@@ -17,4 +19,7 @@ public interface ApiService {
     Call<Void> logout(@Body LogoutRequest body);
     @POST("api/auth/register/")
     Call<Void> registro(@Body RegistroRequest body);
+
+    @POST("api/auth/refresh/")
+    Call<RefreshResponse> refresh(@Body RefreshRequest body);
 }

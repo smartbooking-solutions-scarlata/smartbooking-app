@@ -26,4 +26,11 @@
     <string name="registro_error_429">Demasiados intentos. Esperá un minuto y probá de nuevo</string>
     <string name="registro_error_no_coinciden">Las contraseñas no coinciden</string>
     <string name="login_ir_registro">¿No tenés cuenta? Crear cuenta</string>
+    <string name="reservas_titulo">Mis reservas</string>
+    <string name="reservas_vacio">No tenés reservas</string>
+    <string name="reservas_error_red">No se pudo conectar. Revisá tu conexión</string>
+    <string name="reservas_error_servidor">Error del servidor. Probá de nuevo más tarde</string>
+    <string name="reservas_error_permiso">No tenés permiso para ver las reservas</string>
+    <string name="reservas_reintentar">Reintentar</string>
+    <string name="ver_reservas">Mis reservas</string>
 </resources>

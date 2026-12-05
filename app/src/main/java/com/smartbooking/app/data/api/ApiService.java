@@ -10,6 +10,9 @@ import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.POST;
 import com.smartbooking.app.data.model.RegistroRequest;
+import com.smartbooking.app.data.model.Reserva;
+import java.util.List;
+import retrofit2.http.GET;
 public interface ApiService {
 
     @POST("api/auth/login/")
@@ -22,4 +25,7 @@ public interface ApiService {
 
     @POST("api/auth/refresh/")
     Call<RefreshResponse> refresh(@Body RefreshRequest body);
+
+    @GET("api/reservas/")
+    Call<List<Reserva>> listarReservas();
 }

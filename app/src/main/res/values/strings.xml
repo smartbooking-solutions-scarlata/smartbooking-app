@@ -33,4 +33,16 @@
     <string name="reservas_error_permiso">No tenés permiso para ver las reservas</string>
     <string name="reservas_reintentar">Reintentar</string>
     <string name="ver_reservas">Mis reservas</string>
+    <string name="detalle_titulo">Detalle de reserva</string>
+    <string name="detalle_editar">Editar</string>
+    <string name="detalle_cancelar">Cancelar reserva</string>
+    <string name="detalle_sin_motivo">Sin motivo</string>
+    <string name="cancelar_dialogo_titulo">¿Cancelar reserva?</string>
+    <string name="cancelar_dialogo_mensaje">Se va a borrar la reserva. No se puede deshacer.</string>
+    <string name="cancelar_dialogo_si">Sí, cancelar</string>
+    <string name="cancelar_dialogo_no">No, volver</string>
+    <string name="cancelar_exito">Reserva cancelada</string>
+    <string name="cancelar_error_404">La reserva ya no existe</string>
+    <string name="cancelar_error_servidor">No se pudo cancelar. Probá de nuevo más tarde</string>
+    <string name="cancelar_error_red">No se pudo conectar. Revisá tu conexión</string>
 </resources>

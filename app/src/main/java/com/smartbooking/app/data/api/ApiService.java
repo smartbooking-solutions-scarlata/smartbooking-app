@@ -13,6 +13,8 @@ import com.smartbooking.app.data.model.RegistroRequest;
 import com.smartbooking.app.data.model.Reserva;
 import java.util.List;
 import retrofit2.http.GET;
+import retrofit2.http.DELETE;
+import retrofit2.http.Path;
 public interface ApiService {
 
     @POST("api/auth/login/")
@@ -28,4 +30,7 @@ public interface ApiService {
 
     @GET("api/reservas/")
     Call<List<Reserva>> listarReservas();
+
+    @DELETE("api/reservas/{id}/")
+    Call<Void> eliminarReserva(@Path("id") int id);
 }

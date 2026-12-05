@@ -20,6 +20,9 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 import com.google.android.material.appbar.MaterialToolbar;
+import android.content.Intent;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 
 public class ReservasActivity extends AppCompatActivity {
 
@@ -30,6 +33,13 @@ public class ReservasActivity extends AppCompatActivity {
     private TextView tvError;
     private Button btnReintentar;
     private ReservasAdapter adapter;
+
+    private final ActivityResultLauncher<Intent> detalleLauncher =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == RESULT_OK) {
+                    cargarReservas();
+                }
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,7 +62,11 @@ public class ReservasActivity extends AppCompatActivity {
         tvError = findViewById(R.id.tvReservasError);
         btnReintentar = findViewById(R.id.btnReservasReintentar);
 
-        adapter = new ReservasAdapter(esAdmin, null);
+        adapter = new ReservasAdapter(esAdmin, reserva -> {
+            Intent intent = new Intent(ReservasActivity.this, ReservaDetalleActivity.class);
+            intent.putExtra(ReservaDetalleActivity.EXTRA_RESERVA, reserva);
+            detalleLauncher.launch(intent);
+        });
         rvReservas.setLayoutManager(new LinearLayoutManager(this));
         rvReservas.setAdapter(adapter);
 
@@ -60,13 +74,11 @@ public class ReservasActivity extends AppCompatActivity {
 
         cargarReservas();
     }
-
     @Override
     public boolean onSupportNavigateUp() {
         finish();
         return true;
     }
-
     private void cargarReservas() {
         mostrarSolo(pbReservas);
 
@@ -88,20 +100,17 @@ public class ReservasActivity extends AppCompatActivity {
                             mostrarError(R.string.reservas_error_servidor, true);
                         }
                     }
-
                     @Override
                     public void onFailure(Call<List<Reserva>> call, Throwable t) {
                         mostrarError(R.string.reservas_error_red, true);
                     }
                 });
     }
-
     private void mostrarError(int idTexto, boolean permitirReintentar) {
         tvError.setText(idTexto);
         btnReintentar.setVisibility(permitirReintentar ? View.VISIBLE : View.GONE);
         mostrarSolo(llError);
     }
-
     private void mostrarSolo(View visible) {
         rvReservas.setVisibility(View.GONE);
         pbReservas.setVisibility(View.GONE);

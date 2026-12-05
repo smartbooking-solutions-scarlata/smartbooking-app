@@ -40,6 +40,12 @@
         <activity
             android:name=".RegistroActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".ReservasActivity"
+            android:exported="false"
+            android:label="@string/reservas_titulo"
+            android:parentActivityName=".MainActivity" />
     </application>
 
 </manifest>

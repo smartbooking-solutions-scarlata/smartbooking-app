@@ -33,6 +33,10 @@ public class MainActivity extends AppCompatActivity {
         Button btnPerfil = findViewById(R.id.btnPerfil);
         btnPerfil.setOnClickListener(v ->
                 startActivity(new Intent(MainActivity.this, PerfilActivity.class)));
+
+        Button btnReservas = findViewById(R.id.btnReservas);
+        btnReservas.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, ReservasActivity.class)));
     }
 }
 

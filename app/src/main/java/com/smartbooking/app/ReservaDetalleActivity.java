@@ -17,6 +17,10 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
+import android.content.Intent;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+
 public class ReservaDetalleActivity extends AppCompatActivity {
 
     public static final String EXTRA_RESERVA = "reserva";
@@ -64,7 +68,15 @@ public class ReservaDetalleActivity extends AppCompatActivity {
         }
 
         btnCancelar.setOnClickListener(v -> confirmarCancelacion());
+
+        Button btnEditar = findViewById(R.id.btnDetalleEditar);
+        btnEditar.setOnClickListener(v -> {
+            Intent intent = new Intent(ReservaDetalleActivity.this, ReservaFormActivity.class);
+            intent.putExtra(ReservaFormActivity.EXTRA_RESERVA, reserva);
+            formLauncher.launch(intent);
+        });
     }
+
 
     @Override
     public boolean onSupportNavigateUp() {
@@ -119,4 +131,12 @@ public class ReservaDetalleActivity extends AppCompatActivity {
         }
         return hora;
     }
+
+    private final ActivityResultLauncher<Intent> formLauncher =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == RESULT_OK) {
+                    setResult(RESULT_OK);
+                    finish();
+                }
+            });
 }

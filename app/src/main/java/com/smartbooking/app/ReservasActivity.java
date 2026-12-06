@@ -72,6 +72,10 @@ public class ReservasActivity extends AppCompatActivity {
 
         btnReintentar.setOnClickListener(v -> cargarReservas());
 
+        Button btnNueva = findViewById(R.id.btnNuevaReserva);
+        btnNueva.setOnClickListener(v ->
+                detalleLauncher.launch(new Intent(ReservasActivity.this, ReservaFormActivity.class)));
+
         cargarReservas();
     }
     @Override

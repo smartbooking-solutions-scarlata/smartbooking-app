@@ -45,4 +45,21 @@
     <string name="cancelar_error_404">La reserva ya no existe</string>
     <string name="cancelar_error_servidor">No se pudo cancelar. Probá de nuevo más tarde</string>
     <string name="cancelar_error_red">No se pudo conectar. Revisá tu conexión</string>
+    <string name="form_titulo_nueva">Nueva reserva</string>
+    <string name="form_titulo_editar">Editar reserva</string>
+    <string name="form_fecha_hint">Fecha</string>
+    <string name="form_hora_inicio_hint">Hora de inicio</string>
+    <string name="form_hora_fin_hint">Hora de fin</string>
+    <string name="form_motivo_hint">Motivo (opcional)</string>
+    <string name="form_guardar">Guardar</string>
+    <string name="form_error_fecha_vacia">Elegí una fecha</string>
+    <string name="form_error_hora_inicio_vacia">Elegí la hora de inicio</string>
+    <string name="form_error_hora_fin_vacia">Elegí la hora de fin</string>
+    <string name="form_error_fin_anterior">La hora de fin debe ser posterior a la de inicio</string>
+    <string name="form_error_servidor">No se pudo guardar. Probá de nuevo más tarde</string>
+    <string name="form_error_red">No se pudo conectar. Revisá tu conexión</string>
+    <string name="form_error_404">La reserva ya no existe</string>
+    <string name="form_exito_alta">Reserva creada</string>
+    <string name="form_exito_edicion">Reserva actualizada</string>
+    <string name="reservas_nueva">Nueva reserva</string>
 </resources>

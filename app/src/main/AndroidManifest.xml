@@ -52,6 +52,12 @@
             android:exported="false"
             android:label="@string/detalle_titulo"
             android:parentActivityName=".ReservasActivity" />
+
+        <activity
+            android:name=".ReservaFormActivity"
+            android:exported="false"
+            android:label="@string/form_titulo_nueva"
+            android:parentActivityName=".ReservasActivity" />
     </application>
 
 </manifest>

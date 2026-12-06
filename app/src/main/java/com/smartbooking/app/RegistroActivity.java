@@ -23,6 +23,8 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
+import com.google.android.material.appbar.MaterialToolbar;
+
 public class RegistroActivity extends AppCompatActivity {
 
     private TextInputLayout tilNombre, tilApellido, tilEmail, tilPassword, tilPasswordConfirm;
@@ -33,6 +35,12 @@ public class RegistroActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_registro);
+
+        MaterialToolbar toolbar = findViewById(R.id.toolbarRegistro);
+        setSupportActionBar(toolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
 
         tilNombre = findViewById(R.id.tilNombre);
         tilApellido = findViewById(R.id.tilApellido);
@@ -47,6 +55,12 @@ public class RegistroActivity extends AppCompatActivity {
         btnRegistro = findViewById(R.id.btnRegistro);
 
         btnRegistro.setOnClickListener(v -> intentarRegistro());
+    }
+
+    @Override
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
     }
 
     private String texto(TextInputEditText campo) {

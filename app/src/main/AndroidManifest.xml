@@ -35,11 +35,15 @@
 
         <activity
             android:name=".PerfilActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:label="@string/perfil_titulo"
+            android:parentActivityName=".MainActivity" />
 
         <activity
             android:name=".RegistroActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:label="@string/registro_titulo"
+            android:parentActivityName=".LoginActivity" />
 
         <activity
             android:name=".ReservasActivity"

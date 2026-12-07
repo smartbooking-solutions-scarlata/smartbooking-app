@@ -26,7 +26,7 @@ public class MainActivity extends AppCompatActivity {
 
         String nombre = tokenManager.getNombre();
         if (nombre != null && !nombre.isEmpty()) {
-            tvBienvenida.setText(getString(R.string.bienvenida) + ", " + nombre);
+            tvBienvenida.setText(getString(R.string.bienvenida, nombre));
         }
 
         btnLogout.setOnClickListener(v -> SesionHelper.cerrarSesion(this));

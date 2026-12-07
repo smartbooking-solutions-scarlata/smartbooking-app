@@ -11,7 +11,8 @@
     <string name="login_error_401">Correo o contraseña incorrectos</string>
     <string name="login_error_servidor">Error del servidor. Probá de nuevo más tarde</string>
     <string name="login_error_red">No se pudo conectar. Revisá tu conexión</string>
-    <string name="bienvenida">Bienvenido</string>
+    <string name="bienvenida">Bienvenido, %1$s</string>
+    <string name="bienvenida_sin_nombre">Bienvenido</string>
     <string name="cerrar_sesion">Cerrar sesión</string>
     <string name="perfil_titulo">Mi perfil</string>
     <string name="ver_perfil">Mi perfil</string>

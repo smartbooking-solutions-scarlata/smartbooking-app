@@ -71,4 +71,17 @@
     <string name="usuarios_error_red">No se pudo conectar. Revisá tu conexión</string>
     <string name="usuarios_reintentar">Reintentar</string>
     <string name="ver_usuarios">Usuarios</string>
+    <string name="contacto_titulo">Contacto</string>
+    <string name="ver_contacto">Contacto</string>
+    <string name="contacto_email_label">Email</string>
+    <string name="contacto_email">contacto@smartbooking.example</string>
+    <string name="contacto_telefono_label">Teléfono</string>
+    <string name="contacto_telefono">+54 351 000-0000</string>
+    <string name="contacto_telefono_uri" translatable="false">+543510000000</string>
+    <string name="contacto_ubicacion_label">Ubicación</string>
+    <string name="contacto_ubicacion">Plaza San Martín, Córdoba, Argentina</string>
+    <string name="contacto_enviar_mail">Enviar email</string>
+    <string name="contacto_llamar">Llamar</string>
+    <string name="contacto_ver_mapa">Ver en el mapa</string>
+    <string name="contacto_error_app">No hay una aplicación para abrir esto</string>
 </resources>

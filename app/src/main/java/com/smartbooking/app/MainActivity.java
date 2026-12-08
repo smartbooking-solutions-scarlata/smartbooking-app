@@ -1,6 +1,7 @@
 package com.smartbooking.app;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
@@ -37,6 +38,13 @@ public class MainActivity extends AppCompatActivity {
         Button btnReservas = findViewById(R.id.btnReservas);
         btnReservas.setOnClickListener(v ->
                 startActivity(new Intent(MainActivity.this, ReservasActivity.class)));
+
+        Button btnUsuarios = findViewById(R.id.btnUsuarios);
+        if ("administrador".equals(tokenManager.getRol())) {
+            btnUsuarios.setVisibility(View.VISIBLE);
+            btnUsuarios.setOnClickListener(v ->
+                    startActivity(new Intent(MainActivity.this, UsuariosActivity.class)));
+        }
     }
 }
 

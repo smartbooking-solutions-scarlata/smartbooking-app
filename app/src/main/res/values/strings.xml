@@ -63,4 +63,12 @@
     <string name="form_exito_alta">Reserva creada</string>
     <string name="form_exito_edicion">Reserva actualizada</string>
     <string name="reservas_nueva">Nueva reserva</string>
+    <string name="usuarios_titulo">Usuarios</string>
+    <string name="usuarios_vacio">No hay usuarios</string>
+    <string name="usuarios_rol">Rol: %1$s</string>
+    <string name="usuarios_error_permiso">No tenés permiso para ver esta pantalla</string>
+    <string name="usuarios_error_servidor">Error del servidor. Probá de nuevo más tarde</string>
+    <string name="usuarios_error_red">No se pudo conectar. Revisá tu conexión</string>
+    <string name="usuarios_reintentar">Reintentar</string>
+    <string name="ver_usuarios">Usuarios</string>
 </resources>

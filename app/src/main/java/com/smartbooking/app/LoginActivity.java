@@ -64,8 +64,11 @@ public class LoginActivity extends AppCompatActivity {
                         btnLogin.setEnabled(true);
                         if (response.isSuccessful() && response.body() != null) {
                             LoginResponse body = response.body();
+
                             tokenManager.guardarSesion(body.getAccess(), body.getRefresh(),
                                     body.getRol(), body.getNombre());
+                            tokenManager.guardarIdUsuario(body.getIdUsuario());
+
                             startActivity(new Intent(LoginActivity.this, MainActivity.class));
                             finish();
                         } else if (response.code() == 400) {

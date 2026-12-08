@@ -3,6 +3,7 @@ package com.smartbooking.app.ui;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -16,7 +17,18 @@ import java.util.List;
 
 public class UsuariosAdapter extends RecyclerView.Adapter<UsuariosAdapter.UsuarioViewHolder> {
 
+    public interface OnCambiarEstadoListener {
+        void onCambiarEstado(Usuario usuario);
+    }
+
     private final List<Usuario> usuarios = new ArrayList<>();
+    private final int idPropio;
+    private final OnCambiarEstadoListener listener;
+
+    public UsuariosAdapter(int idPropio, OnCambiarEstadoListener listener) {
+        this.idPropio = idPropio;
+        this.listener = listener;
+    }
 
     public void setUsuarios(List<Usuario> nuevos) {
         usuarios.clear();
@@ -24,6 +36,16 @@ public class UsuariosAdapter extends RecyclerView.Adapter<UsuariosAdapter.Usuari
             usuarios.addAll(nuevos);
         }
         notifyDataSetChanged();
+    }
+
+    public void reemplazarUsuario(Usuario actualizado) {
+        for (int i = 0; i < usuarios.size(); i++) {
+            if (usuarios.get(i).getIdUsuario() == actualizado.getIdUsuario()) {
+                usuarios.set(i, actualizado);
+                notifyItemChanged(i);
+                return;
+            }
+        }
     }
 
     @NonNull
@@ -41,6 +63,17 @@ public class UsuariosAdapter extends RecyclerView.Adapter<UsuariosAdapter.Usuari
         holder.tvEmail.setText(u.getEmail());
         holder.tvRol.setText(holder.itemView.getContext()
                 .getString(R.string.usuarios_rol, u.getRol()));
+
+        holder.tvEstado.setText(u.isActivo()
+                ? R.string.usuarios_estado_activo
+                : R.string.usuarios_estado_inactivo);
+        holder.btnEstado.setText(u.isActivo()
+                ? R.string.usuarios_desactivar
+                : R.string.usuarios_activar);
+
+        boolean esPropio = u.getIdUsuario() == idPropio;
+        holder.btnEstado.setEnabled(!esPropio);
+        holder.btnEstado.setOnClickListener(v -> listener.onCambiarEstado(u));
     }
 
     @Override
@@ -49,13 +82,16 @@ public class UsuariosAdapter extends RecyclerView.Adapter<UsuariosAdapter.Usuari
     }
 
     static class UsuarioViewHolder extends RecyclerView.ViewHolder {
-        final TextView tvNombre, tvEmail, tvRol;
+        final TextView tvNombre, tvEmail, tvRol, tvEstado;
+        final Button btnEstado;
 
         UsuarioViewHolder(@NonNull View itemView) {
             super(itemView);
             tvNombre = itemView.findViewById(R.id.tvUsuarioNombre);
             tvEmail = itemView.findViewById(R.id.tvUsuarioEmail);
             tvRol = itemView.findViewById(R.id.tvUsuarioRol);
+            tvEstado = itemView.findViewById(R.id.tvUsuarioEstado);
+            btnEstado = itemView.findViewById(R.id.btnUsuarioEstado);
         }
     }
 }

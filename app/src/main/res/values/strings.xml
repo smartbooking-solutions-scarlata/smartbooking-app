@@ -88,4 +88,14 @@
     <string name="ver_sala">Sala</string>
     <string name="sala_imagen_descripcion">Sala de coworking con personas trabajando en notebooks alrededor de una mesa</string>
     <string name="sala_video_titulo">Recorrido por la sala</string>
+    <string name="usuarios_estado_activo">Estado: Activo</string>
+    <string name="usuarios_estado_inactivo">Estado: Inactivo</string>
+    <string name="usuarios_desactivar">Desactivar</string>
+    <string name="usuarios_activar">Activar</string>
+    <string name="usuarios_confirmar_titulo">Confirmar cambio</string>
+    <string name="usuarios_confirmar_desactivar">¿Desactivar a %1$s?</string>
+    <string name="usuarios_confirmar_activar">¿Activar a %1$s?</string>
+    <string name="usuarios_confirmar_si">Sí</string>
+    <string name="usuarios_confirmar_no">Cancelar</string>
+    <string name="usuarios_cambio_error">No se pudo actualizar el usuario</string>
 </resources>

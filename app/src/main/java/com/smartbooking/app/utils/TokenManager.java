@@ -28,10 +28,15 @@ public class TokenManager {
                 .apply();
     }
 
+    public void guardarIdUsuario(int id) {
+        prefs.edit().putInt("id_usuario", id).apply();
+    }
+
     public String getAccess() { return prefs.getString("access", null); }
     public String getRefresh() { return prefs.getString("refresh", null); }
     public String getRol() { return prefs.getString("rol", null); }
     public String getNombre() { return prefs.getString("nombre", null); }
+    public int getIdUsuario() { return prefs.getInt("id_usuario", -1); }
 
     public void borrarSesion() { prefs.edit().clear().apply(); }
 }

@@ -18,6 +18,9 @@ import retrofit2.http.Path;
 import retrofit2.http.PUT;
 import com.smartbooking.app.data.model.ReservaRequest;
 import com.smartbooking.app.data.model.Usuario;
+import com.smartbooking.app.data.model.UsuarioActivoRequest;
+
+import retrofit2.http.PATCH;
 
 public interface ApiService {
 
@@ -46,4 +49,7 @@ public interface ApiService {
 
     @GET("api/usuarios/")
     Call<List<Usuario>> listarUsuarios();
+
+    @PATCH("api/usuarios/{id}/")
+    Call<Usuario> actualizarUsuario(@Path("id") int id, @Body UsuarioActivoRequest body);
 }

@@ -22,6 +22,12 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
+import android.widget.Toast;
+import androidx.appcompat.app.AlertDialog;
+import com.smartbooking.app.data.model.UsuarioActivoRequest;
+import com.smartbooking.app.utils.TokenManager;
+
+
 public class UsuariosActivity extends AppCompatActivity {
 
     private RecyclerView rvUsuarios;
@@ -50,7 +56,8 @@ public class UsuariosActivity extends AppCompatActivity {
         tvError = findViewById(R.id.tvUsuariosError);
         btnReintentar = findViewById(R.id.btnUsuariosReintentar);
 
-        adapter = new UsuariosAdapter();
+        int idPropio = new TokenManager(this).getIdUsuario();
+        adapter = new UsuariosAdapter(idPropio, this::confirmarCambioEstado);
         rvUsuarios.setLayoutManager(new LinearLayoutManager(this));
         rvUsuarios.setAdapter(adapter);
 
@@ -90,6 +97,45 @@ public class UsuariosActivity extends AppCompatActivity {
                     @Override
                     public void onFailure(Call<List<Usuario>> call, Throwable t) {
                         mostrarError(R.string.usuarios_error_red, true);
+                    }
+                });
+    }
+
+    private void confirmarCambioEstado(Usuario usuario) {
+        int idMensaje = usuario.isActivo()
+                ? R.string.usuarios_confirmar_desactivar
+                : R.string.usuarios_confirmar_activar;
+        String nombre = usuario.getNombre() + " " + usuario.getApellido();
+
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.usuarios_confirmar_titulo)
+                .setMessage(getString(idMensaje, nombre))
+                .setPositiveButton(R.string.usuarios_confirmar_si,
+                        (d, which) -> cambiarEstado(usuario))
+                .setNegativeButton(R.string.usuarios_confirmar_no, null)
+                .show();
+    }
+
+    private void cambiarEstado(Usuario usuario) {
+        boolean nuevoEstado = !usuario.isActivo();
+
+        ApiClient.getService(this)
+                .actualizarUsuario(usuario.getIdUsuario(), new UsuarioActivoRequest(nuevoEstado))
+                .enqueue(new Callback<Usuario>() {
+                    @Override
+                    public void onResponse(Call<Usuario> call, Response<Usuario> response) {
+                        if (response.isSuccessful() && response.body() != null) {
+                            adapter.reemplazarUsuario(response.body());
+                        } else {
+                            Toast.makeText(UsuariosActivity.this,
+                                    R.string.usuarios_cambio_error, Toast.LENGTH_LONG).show();
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(Call<Usuario> call, Throwable t) {
+                        Toast.makeText(UsuariosActivity.this,
+                                R.string.usuarios_cambio_error, Toast.LENGTH_LONG).show();
                     }
                 });
     }

@@ -84,4 +84,8 @@
     <string name="contacto_llamar">Llamar</string>
     <string name="contacto_ver_mapa">Ver en el mapa</string>
     <string name="contacto_error_app">No hay una aplicación para abrir esto</string>
+    <string name="sala_titulo">Sala</string>
+    <string name="ver_sala">Sala</string>
+    <string name="sala_imagen_descripcion">Sala de coworking con personas trabajando en notebooks alrededor de una mesa</string>
+    <string name="sala_video_titulo">Recorrido por la sala</string>
 </resources>

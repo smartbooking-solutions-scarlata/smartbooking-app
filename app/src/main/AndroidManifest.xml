@@ -74,6 +74,12 @@
             android:exported="false"
             android:label="@string/contacto_titulo"
             android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name=".SalaActivity"
+            android:exported="false"
+            android:label="@string/sala_titulo"
+            android:parentActivityName=".MainActivity" />
     </application>
 
 </manifest>

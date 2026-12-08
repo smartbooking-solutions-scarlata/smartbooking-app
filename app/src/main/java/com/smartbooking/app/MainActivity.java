@@ -49,6 +49,10 @@ public class MainActivity extends AppCompatActivity {
         Button btnContacto = findViewById(R.id.btnContacto);
         btnContacto.setOnClickListener(v ->
                 startActivity(new Intent(MainActivity.this, ContactoActivity.class)));
+
+        Button btnSala = findViewById(R.id.btnSala);
+        btnSala.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, SalaActivity.class)));
     }
 }
 

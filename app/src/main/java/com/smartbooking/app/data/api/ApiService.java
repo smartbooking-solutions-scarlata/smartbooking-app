@@ -17,6 +17,8 @@ import retrofit2.http.DELETE;
 import retrofit2.http.Path;
 import retrofit2.http.PUT;
 import com.smartbooking.app.data.model.ReservaRequest;
+import com.smartbooking.app.data.model.Usuario;
+
 public interface ApiService {
 
     @POST("api/auth/login/")
@@ -41,4 +43,7 @@ public interface ApiService {
 
     @PUT("api/reservas/{id}/")
     Call<Reserva> actualizarReserva(@Path("id") int id, @Body ReservaRequest body);
+
+    @GET("api/usuarios/")
+    Call<List<Usuario>> listarUsuarios();
 }

@@ -134,6 +134,12 @@ public class RegistroActivity extends AppCompatActivity {
         if (password.isEmpty()) {
             tilPassword.setError(getString(R.string.login_error_password_vacia));
             ok = false;
+        } else if (password.length() < 9
+                || !password.matches(".*[A-Za-z].*")
+                || !password.matches(".*\\d.*")
+                || !password.matches(".*[^A-Za-z0-9].*")) {
+            tilPassword.setError(getString(R.string.registro_password_regla));
+            ok = false;
         }
         if (confirm.isEmpty()) {
             tilPasswordConfirm.setError(getString(R.string.registro_error_campo_vacio));

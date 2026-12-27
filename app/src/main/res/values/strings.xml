@@ -20,7 +20,7 @@
     <string name="registro_nombre_hint">Nombre</string>
     <string name="registro_apellido_hint">Apellido</string>
     <string name="registro_password_confirm_hint">Repetir contraseña</string>
-    <string name="registro_password_regla">Mínimo 8 caracteres, con letras, números y un carácter especial</string>
+    <string name="registro_password_regla">Mínimo 9 caracteres, con letras, números y un carácter especial</string>
     <string name="registro_boton">Registrarme</string>
     <string name="registro_error_campo_vacio">Completá este campo</string>
     <string name="registro_exito">Cuenta creada, iniciá sesión</string>
